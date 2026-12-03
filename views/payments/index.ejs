@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<div class="top"><h1>Payments</h1></div>
+
+<form class="card form grid" method="POST" action="/payments">
+  <h3>Record Payment</h3>
+  <label>Member ID <input type="text" name="memberId" value="<%= memberId %>" placeholder="e.g. M-001" required></label>
+  <label>Amount (₹) <input type="number" name="amount" min="1" required></label>
+  <label>Payment Date <input type="date" name="date" max="<%= today %>" value="<%= today %>" required></label>
+  <label>Method
+    <select name="method" required>
+      <% methods.forEach(function (m) { %><option><%= m %></option><% }) %>
+    </select>
+  </label>
+  <button class="btn" type="submit">Record Payment</button>
+  <p class="hint">Fees per year:
+    <% Object.keys(plans).forEach(function (p) { %><%= p %> <%= money(plans[p]) %> &nbsp; <% }) %>
+  </p>
+</form>
+
+<div class="card">
+  <h3>Payment History <small>(total <%= money(total) %>)</small></h3>
+  <% if (payments.length) { %>
+  <table>
+    <tr><th>Receipt</th><th>Member</th><th>Date</th><th>Amount</th><th>Method</th><th>Member Status</th></tr>
+    <% payments.forEach(function (p) { %>
+      <tr>
+        <td><a href="/payments/<%= p.receiptNo %>"><%= p.receiptNo %></a></td>
+        <td><%= p.member.name %> <small>(<%= p.member.memberId %>)</small></td>
+        <td><%= p.date %></td>
+        <td><%= money(p.amount) %></td>
+        <td><%= p.method %></td>
+        <td><span class="badge <%= p.member.paymentStatus.toLowerCase() %>"><%= p.member.paymentStatus %></span></td>
+      </tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">No payments yet.</p><% } %>
+</div>
+
+<%- include('../partials/footer') %>

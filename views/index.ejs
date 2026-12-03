@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<div class="hero">
+  <h1><%= greeting %>! Welcome to the Sports Club Management System 🏅</h1>
+  <p>Register members, book courts, manage events, record payments and attendance.</p>
+  <a class="btn" href="/members/add">+ Register Member</a>
+  <a class="btn btn-light" href="/bookings">Book a Court</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><h2><%= totalMembers %></h2><p>Total Members</p></div>
+  <div class="stat"><h2><%= upcomingCount %></h2><p>Upcoming Events</p></div>
+  <div class="stat"><h2><%= todaysBookings %></h2><p>Bookings Today</p></div>
+  <div class="stat"><h2><%= money(revenue) %></h2><p>Fees Collected</p></div>
+</div>
+
+<div class="card">
+  <h3>Upcoming Events</h3>
+  <% if (upcomingEvents.length) { %>
+  <table>
+    <tr><th>Event</th><th>Sport</th><th>Date</th><th>Time</th><th>Seats</th></tr>
+    <% upcomingEvents.forEach(function (e) { %>
+      <tr>
+        <td><a href="/events/<%= e._id %>"><%= e.title %></a></td>
+        <td><%= e.sport %></td><td><%= e.date %></td><td><%= e.time %></td>
+        <td><%= e.participants.length %> / <%= e.capacity %></td>
+      </tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">No upcoming events.</p><% } %>
+</div>
+
+<%- include('partials/footer') %>

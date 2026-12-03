@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<div class="top"><h1>Facility Booking</h1></div>
+
+<form class="card form grid" method="POST" action="/bookings">
+  <h3>Book a Sports Court or Training Area</h3>
+  <label>Member ID <input type="text" name="memberId" value="<%= memberId %>" placeholder="e.g. M-001" required></label>
+  <label>Facility
+    <select name="facility" required>
+      <option value="">Select facility</option>
+      <% ['Sports Court', 'Training Area'].forEach(function (type) { %>
+        <optgroup label="<%= type %>">
+          <% facilities.filter(function (f) { return f.type === type; }).forEach(function (f) { %>
+            <option><%= f.name %></option>
+          <% }) %>
+        </optgroup>
+      <% }) %>
+    </select>
+  </label>
+  <label>Date <input type="date" name="date" min="<%= today %>" required></label>
+  <label>Start Time <input type="time" name="startTime" required></label>
+  <label>End Time <input type="time" name="endTime" required></label>
+  <button class="btn" type="submit">Confirm Booking</button>
+</form>
+
+<div class="card">
+  <h3>All Bookings</h3>
+  <% if (bookings.length) { %>
+  <table>
+    <tr><th>ID</th><th>Member</th><th>Facility</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr>
+    <% bookings.forEach(function (b) { %>
+      <tr>
+        <td><%= b.bookingId %></td>
+        <td><%= b.member.name %> <small>(<%= b.member.memberId %>)</small></td>
+        <td><%= b.facility %><br><small><%= b.type %></small></td>
+        <td><%= b.date %></td>
+        <td><%= b.startTime %> - <%= b.endTime %></td>
+        <td><span class="badge <%= b.status.toLowerCase() %>"><%= b.status %></span></td>
+        <td>
+          <% if (b.status === 'Confirmed') { %>
+            <form method="POST" action="/bookings/<%= b._id %>/cancel" onsubmit="return confirm('Cancel this booking?')">
+              <button class="btn btn-danger btn-sm" type="submit">Cancel</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">No bookings yet.</p><% } %>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Sports Club</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/">🏅 Sports Club</a>
+    <% [['/', 'Dashboard'], ['/members', 'Members'], ['/events', 'Events'], ['/bookings', 'Bookings'], ['/payments', 'Payments']].forEach(function (item) {
+         const active = item[0] === '/' ? page === '/' : page.startsWith(item[0]); %>
+      <a href="<%= item[0] %>" class="<%= active ? 'active' : '' %>"><%= item[1] %></a>
+    <% }) %>
+  </nav>
+  <main class="container">
+    <% if (msg) { %><div class="alert ok"><%= msg %></div><% } %>
+    <% if (error) { %><div class="alert err"><%= error %></div><% } %>

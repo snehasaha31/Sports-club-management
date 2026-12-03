@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<div class="top">
+  <h1>Membership Inquiry</h1>
+  <div>
+    <a class="btn btn-light" href="/members">← Back</a>
+    <a class="btn" href="/bookings?memberId=<%= member.memberId %>">Book Facility</a>
+    <a class="btn" href="/payments?memberId=<%= member.memberId %>">Record Payment</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3><%= member.name %> <small>(<%= member.memberId %>)</small></h3>
+  <table class="info">
+    <tr><th>Membership Type</th><td><%= member.plan %> (<%= money(member.fee) %> / year)</td></tr>
+    <tr><th>Start Date</th><td><%= fmt(member.startDate) %></td></tr>
+    <tr><th>Expiry Date</th><td><%= fmt(member.expiryDate) %></td></tr>
+    <tr><th>Status</th><td><span class="badge <%= member.status.toLowerCase() %>"><%= member.status %></span></td></tr>
+    <tr><th>Payment Status</th><td><span class="badge <%= member.paymentStatus.toLowerCase() %>"><%= member.paymentStatus %></span> (paid <%= money(member.amountPaid) %>)</td></tr>
+    <tr><th>Sport</th><td><%= member.sport %></td></tr>
+    <tr><th>Age / Contact</th><td><%= member.age %> / <%= member.phone %></td></tr>
+    <tr><th>Address</th><td><%= member.address %></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Bookings</h3>
+  <% if (bookings.length) { %>
+  <table>
+    <tr><th>ID</th><th>Facility</th><th>Date</th><th>Time</th><th>Status</th></tr>
+    <% bookings.forEach(function (b) { %>
+      <tr><td><%= b.bookingId %></td><td><%= b.facility %></td><td><%= b.date %></td>
+      <td><%= b.startTime %> - <%= b.endTime %></td><td><span class="badge <%= b.status.toLowerCase() %>"><%= b.status %></span></td></tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">No bookings.</p><% } %>
+</div>
+
+<div class="card">
+  <h3>Registered Activities</h3>
+  <% if (events.length) { %>
+  <table>
+    <tr><th>Event</th><th>Date</th><th>Attendance</th></tr>
+    <% events.forEach(function (e) {
+         const mine = e.participants.find(function (p) { return p.member.equals(member._id); }); %>
+      <tr><td><a href="/events/<%= e._id %>"><%= e.title %></a></td><td><%= e.date %></td>
+      <td><span class="badge <%= mine.attendance.toLowerCase() %>"><%= mine.attendance %></span></td></tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">Not registered for any activity.</p><% } %>
+</div>
+
+<div class="card">
+  <h3>Payments</h3>
+  <% if (payments.length) { %>
+  <table>
+    <tr><th>Receipt</th><th>Date</th><th>Amount</th><th>Method</th></tr>
+    <% payments.forEach(function (p) { %>
+      <tr><td><a href="/payments/<%= p.receiptNo %>"><%= p.receiptNo %></a></td><td><%= p.date %></td><td><%= money(p.amount) %></td><td><%= p.method %></td></tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">No payments recorded.</p><% } %>
+</div>
+
+<%- include('../partials/footer') %>

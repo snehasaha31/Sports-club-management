@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<div class="top noprint"><h1>Payment Receipt</h1>
+  <div><a class="btn btn-light" href="/payments">← Back</a> <button class="btn" onclick="window.print()">Print</button></div>
+</div>
+
+<div class="card receipt">
+  <h2 class="center">Sports Club Management System</h2>
+  <table class="info">
+    <tr><th>Receipt No</th><td><%= payment.receiptNo %></td></tr>
+    <tr><th>Date</th><td><%= payment.date %></td></tr>
+    <tr><th>Member</th><td><%= payment.member.name %> (<%= payment.member.memberId %>)</td></tr>
+    <tr><th>Membership</th><td><%= payment.member.plan %> - <%= money(payment.member.fee) %> / year</td></tr>
+    <tr><th>Method</th><td><%= payment.method %></td></tr>
+    <tr><th>Amount Paid</th><td><strong><%= money(payment.amount) %></strong></td></tr>
+    <tr><th>Payment Status</th><td><span class="badge <%= payment.member.paymentStatus.toLowerCase() %>"><%= payment.member.paymentStatus %></span></td></tr>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

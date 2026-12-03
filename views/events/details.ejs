@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<% const hasPending = event.participants.some(function (p) { return p.attendance === 'Pending'; }); %>
+
+<div class="top"><h1><%= event.title %></h1><a class="btn btn-light" href="/events">← Back</a></div>
+
+<div class="card">
+  <table class="info">
+    <tr><th>Sport</th><td><%= event.sport %></td></tr>
+    <tr><th>Date & Time</th><td><%= event.date %>, <%= event.time %></td></tr>
+    <tr><th>Venue</th><td><%= event.venue %></td></tr>
+    <tr><th>Registration Deadline</th><td><%= event.deadline %></td></tr>
+    <tr><th>Seats</th><td><%= event.participants.length %> / <%= event.capacity %></td></tr>
+  </table>
+</div>
+
+<form class="card form row" method="POST" action="/events/<%= event._id %>/register">
+  <h3>Sports Activity Registration</h3>
+  <label>Member ID <input type="text" name="memberId" placeholder="e.g. M-001" required></label>
+  <button class="btn" type="submit">Register Member</button>
+</form>
+
+<div class="card">
+  <h3>Participants & Attendance</h3>
+  <% if (event.participants.length) { %>
+  <form method="POST" action="/events/<%= event._id %>/attendance">
+    <table>
+      <tr><th>Member ID</th><th>Name</th><th>Attendance</th></tr>
+      <% event.participants.forEach(function (p) { %>
+        <tr>
+          <td><%= p.member.memberId %></td>
+          <td><%= p.member.name %></td>
+          <td>
+            <% if (p.attendance === 'Pending') { %>
+              <select name="attendance[<%= p._id %>]">
+                <option value="">Select...</option>
+                <option>Present</option>
+                <option>Absent</option>
+              </select>
+            <% } else { %>
+              <span class="badge <%= p.attendance.toLowerCase() %>"><%= p.attendance %></span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+    <% if (hasPending) { %><p><button class="btn" type="submit">Save Attendance</button></p><% } %>
+  </form>
+  <% } else { %><p class="empty">No members registered yet.</p><% } %>
+</div>
+
+<%- include('../partials/footer') %>

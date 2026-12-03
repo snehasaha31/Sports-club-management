@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<div class="top"><h1>Events & Activities</h1></div>
+
+<form class="card form grid" method="POST" action="/events">
+  <h3>Create Event</h3>
+  <label>Title <input type="text" name="title" required></label>
+  <label>Sport
+    <select name="sport" required>
+      <option value="">Select sport</option>
+      <% sports.forEach(function (s) { %><option><%= s %></option><% }) %>
+    </select>
+  </label>
+  <label>Date <input type="date" name="date" min="<%= today %>" required></label>
+  <label>Start Time <input type="time" name="time" required></label>
+  <label>Venue <input type="text" name="venue" required></label>
+  <label>Capacity <input type="number" name="capacity" min="1" required></label>
+  <label>Registration Deadline <input type="date" name="deadline" required></label>
+  <button class="btn" type="submit">Create Event</button>
+</form>
+
+<div class="card">
+  <h3>All Events</h3>
+  <% if (events.length) { %>
+  <table>
+    <tr><th>Event</th><th>Sport</th><th>Date</th><th>Time</th><th>Venue</th><th>Seats</th></tr>
+    <% events.forEach(function (e) { %>
+      <tr>
+        <td><a href="/events/<%= e._id %>"><%= e.title %></a></td>
+        <td><%= e.sport %></td><td><%= e.date %></td><td><%= e.time %></td><td><%= e.venue %></td>
+        <td><%= e.participants.length %> / <%= e.capacity %></td>
+      </tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">No events yet.</p><% } %>
+</div>
+
+<%- include('../partials/footer') %>

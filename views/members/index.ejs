@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="top">
+  <h1>Members</h1>
+  <a class="btn" href="/members/add">+ Register Member</a>
+</div>
+
+<form class="search" method="GET" action="/members">
+  <input type="text" name="q" value="<%= q %>" placeholder="Search by name, Member ID or phone">
+  <button class="btn" type="submit">Search</button>
+  <a class="btn btn-light" href="/members">Reset</a>
+</form>
+
+<div class="card">
+  <% if (members.length) { %>
+  <table>
+    <tr><th>Member ID</th><th>Name</th><th>Sport</th><th>Plan</th><th>Expiry</th><th>Status</th><th>Payment</th></tr>
+    <% members.forEach(function (m) { %>
+      <tr>
+        <td><a href="/members/<%= m.memberId %>"><%= m.memberId %></a></td>
+        <td><%= m.name %></td>
+        <td><%= m.sport %></td>
+        <td><%= m.plan %></td>
+        <td><%= fmt(m.expiryDate) %></td>
+        <td><span class="badge <%= m.status.toLowerCase() %>"><%= m.status %></span></td>
+        <td><span class="badge <%= m.paymentStatus.toLowerCase() %>"><%= m.paymentStatus %></span></td>
+      </tr>
+    <% }) %>
+  </table>
+  <% } else { %><p class="empty">No members found.</p><% } %>
+</div>
+
+<%- include('../partials/footer') %>

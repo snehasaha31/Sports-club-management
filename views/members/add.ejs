@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="top"><h1>Member Registration</h1><a class="btn btn-light" href="/members">← Back</a></div>
+
+<form class="card form" method="POST" action="/members">
+  <label>Full Name
+    <input type="text" name="name" required>
+  </label>
+  <label>Age
+    <input type="number" name="age" min="5" max="100" required>
+  </label>
+  <label>Contact Number
+    <input type="text" name="phone" maxlength="10" pattern="[0-9]{10}" title="10 digit number" required>
+  </label>
+  <label>Address
+    <textarea name="address" rows="2" required></textarea>
+  </label>
+  <label>Sport
+    <select name="sport" required>
+      <option value="">Select sport</option>
+      <% sports.forEach(function (s) { %><option><%= s %></option><% }) %>
+    </select>
+  </label>
+  <label>Membership Type
+    <select name="plan" required>
+      <option value="">Select plan</option>
+      <% Object.keys(plans).forEach(function (p) { %><option value="<%= p %>"><%= p %> - <%= money(plans[p]) %>/year</option><% }) %>
+    </select>
+  </label>
+  <button class="btn" type="submit">Register</button>
+</form>
+
+<%- include('../partials/footer') %>
