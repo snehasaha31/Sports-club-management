@@ -3,6 +3,9 @@
 Web prototype of the **Sports Club Management System SRS v2.0**.
 Built with **Node.js, Express, MongoDB (Mongoose) and EJS**.
 
+## Live Demo
+https://sports-club-management-6bpx.onrender.com
+
 ## SRS requirements implemented
 
 | SRS § | Requirement | Where in the app | Code |
